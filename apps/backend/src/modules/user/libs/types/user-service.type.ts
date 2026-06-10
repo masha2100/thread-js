@@ -4,6 +4,7 @@ import { type User } from './types.js';
 
 type UserService = {
   create(payload: UserSignUpRequestDto): Promise<User>;
+  getByEmail(email: string): Promise<null | User>;
 };
 
 export { type UserService };
