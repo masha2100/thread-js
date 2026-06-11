@@ -1,20 +1,32 @@
 import { Button, Input, NavLink } from '~/libs/components/components.js';
 import { AppRoute, ButtonColor } from '~/libs/enums/enums.js';
-import { useAppForm } from '~/libs/hooks/hooks.js';
+import { useAppForm, useCallback } from '~/libs/hooks/hooks.js';
+import { type UserSignInRequestDto } from '~/modules/auth/auth.js';
 import { UserPayloadKey } from '~/modules/user/user.js';
 
 import { DEFAULT_SIGN_IN_PAYLOAD } from './libs/common/constants.js';
 import styles from './styles.module.scss';
 
-const SignInForm: React.FC = () => {
-  const { control, errors } = useAppForm({
+type Properties = {
+  onSubmit: (payload: UserSignInRequestDto) => void;
+};
+
+const SignInForm: React.FC<Properties> = ({ onSubmit }) => {
+  const { control, errors, handleSubmit } = useAppForm({
     defaultValues: DEFAULT_SIGN_IN_PAYLOAD
   });
+
+  const handleFormSubmit = useCallback(
+    (event_: React.BaseSyntheticEvent): void => {
+      void handleSubmit(onSubmit)(event_);
+    },
+    [handleSubmit, onSubmit]
+  );
 
   return (
     <>
       <h2 className={styles['title']}>Login to your account</h2>
-      <form name="loginForm">
+      <form name="loginForm" onSubmit={handleFormSubmit}>
         <fieldset className={styles['fieldset']}>
           <Input
             control={control}
