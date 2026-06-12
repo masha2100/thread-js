@@ -14,6 +14,10 @@ class User implements UserService {
   public create(payload: UserSignUpRequestDto): Promise<TUser> {
     return this.#userRepository.create(payload);
   }
+
+  public async getByEmail(email: string): Promise<null | TUser> {
+    return await this.#userRepository.getByEmail(email);
+  }
 }
 
 export { User };
